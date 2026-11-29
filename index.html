@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exclusive Deal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: #f4f5f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 876px;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+      padding: 70px 24px 56px;
+      text-align: center;
+    }
+    .flag {
+      width: 108px;
+      height: 72px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .flag svg { display: block; width: 100%; height: 100%; }
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 32px 0 20px;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 21px;
+      color: #555;
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+    .question {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 36px;
+    }
+    .buttons {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      width: 291px;
+      max-width: 100%;
+      height: 74px;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: filter .15s, transform .1s;
+    }
+    .btn:hover { filter: brightness(0.95); }
+    .btn:active { transform: scale(0.98); }
+    .btn-yes { background: #1f87c5; color: #fff; }
+    .btn-no  { background: #e8e8e8; color: #333; }
+    .note {
+      font-size: 16px;
+      color: #999;
+      margin-top: 36px;
+    }
+    .message {
+      display: none;
+      font-size: 18px;
+      color: #555;
+      margin-top: 24px;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .lead { font-size: 17px; }
+      .question { font-size: 18px; }
+      .btn { height: 60px; font-size: 18px; }
+      .card { padding: 48px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="flag" aria-label="South Africa flag">
+      <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="t"><path d="M0,0l450,300-450,300z"/></clipPath>
+          <clipPath id="f"><path d="M0,0h900v600H0z"/></clipPath>
+        </defs>
+        <path d="M0,0h900v600H0z" fill="#e03c31"/>
+        <path d="M0,300h900v300H0z" fill="#001489"/>
+        <g clip-path="url(#f)">
+          <path d="M0,0l450,300-450,300M450,300h450" stroke="#fff" stroke-width="200" fill="none"/>
+          <path d="M0,0l450,300-450,300" fill="#000" stroke="#ffb81c" stroke-width="200" clip-path="url(#t)"/>
+          <path d="M0,0l450,300-450,300M450,300h450" stroke="#007749" stroke-width="120" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1>Your Exclusive Deal is Waiting</h1>
+    <p class="lead">This limited-time promotion is reserved for South African residents only. Confirm below to unlock your deal.</p>
+    <p class="question">Do you live in South Africa?</p>
+
+    <div class="buttons">
+      <button class="btn btn-yes" id="yes">Yes, Show Me</button>
+      <button class="btn btn-no" id="no">No</button>
+    </div>
+
+    <p class="message" id="msg">Sorry, this offer is only available in South Africa.</p>
+    <p class="note">Limited availability. Offer ends soon.</p>
+  </main>
+
+  <script>
+    // Altere para o link de destino da oferta
+    const OFFER_URL = "#";
+
+    document.getElementById("yes").addEventListener("click", () => {
+      window.location.href = OFFER_URL;
+    });
+    document.getElementById("no").addEventListener("click", () => {
+      document.getElementById("msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
