@@ -122,7 +122,6 @@
       <button class="btn btn-no" id="no">No</button>
     </div>
 
-    <p class="message" id="msg">Sorry, this offer is only available in South Africa.</p>
     <p class="note">Limited availability. Offer ends soon.</p>
   </main>
 
@@ -130,11 +129,10 @@
     // Altere para o link de destino da oferta
     const OFFER_URL = "#";
 
-    document.getElementById("yes").addEventListener("click", () => {
-      window.location.href = OFFER_URL;
-    });
-    document.getElementById("no").addEventListener("click", () => {
-      document.getElementById("msg").style.display = "block";
+    document.querySelectorAll("#yes, #no").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.location.href = OFFER_URL;
+      });
     });
   </script>
 </body>
